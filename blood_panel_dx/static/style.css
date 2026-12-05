@@ -1,0 +1,21 @@
+/* Copyright 2026 Roy Woods. Apache-2.0 */
+body{font:15px/1.45 system-ui,sans-serif;margin:0;color:#1d2330;background:#f7f8fa}
+.banner{background:#ffe3e0;border-bottom:3px solid #b3261e;padding:.6rem 1rem;position:sticky;top:0;z-index:5;font-size:1rem}
+header,main,footer{max-width:1100px;margin:0 auto;padding:.5rem 1rem}
+h1{margin:.4rem 0}.controls label{margin-right:1.2rem}.controls a{margin-right:.8rem}
+table{border-collapse:collapse;width:100%;background:#fff}
+th,td{padding:.35rem .5rem;border-bottom:1px solid #e3e6eb;text-align:left;vertical-align:middle}
+th{background:#eef1f5;font-size:.85rem}
+tr.group td{background:#e6ebf2;font-weight:600}
+.below{color:#0b5aa6}.above{color:#b3261e}.within{color:#1b6e2d}
+.near{font-size:.8rem;color:#6b5400}
+#summary{margin:.6rem 0;padding:.6rem;background:#fff;border:1px solid #e3e6eb}
+.card{background:#fff;border:1px solid #d5d9e0;border-left:5px solid #44506a;padding:.6rem .9rem;margin:.6rem 0}
+.card h3{margin:.1rem 0 .3rem;font-size:1.05rem}
+.card ul{margin:.3rem 0;padding-left:1.2rem}
+.card .met{color:#1b6e2d}.card .unmet{color:#7a7f8a}
+.card .small{font-size:.85rem;color:#4a5160}
+.legend{font-size:.85rem;color:#4a5160}
+footer{font-size:.85rem;color:#4a5160;border-top:1px solid #d5d9e0;margin-top:1rem}
+svg .band{fill:#cfe8d3}svg .track{fill:#eceff3}svg .mk-below{fill:#0b5aa6}svg .mk-above{fill:#b3261e}svg .mk-within{fill:#1b6e2d}
+@media print{.banner{position:static}.controls{display:none}}

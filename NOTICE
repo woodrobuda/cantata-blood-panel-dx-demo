@@ -1,0 +1,17 @@
+cantata-blood-panel-dx-demo
+Copyright 2026 Roy Woods
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+NOT MEDICAL ADVICE. NOT A DIAGNOSTIC DEVICE. For educational and illustrative use only, with synthetic data. Do not use for any clinical decision. Consult a licensed clinician. This software is not FDA-cleared or FDA-approved and is not a medical device.
+
+All patients and lab values in this repository are synthetic (computer-generated and made up).
+No real patient data was used. Reference ranges are illustrative only. The rule table is a
+teaching example written from public general-reference sources (see docs/REFERENCES.md);
+no proprietary text or data is included.
+
+Not affiliated with or endorsed by Khoros, Khoral Research, or any laboratory, medical-device or healthcare vendor.
+
+The glyph-pipeline idea is in the spirit of visual dataflow tools such as Khoros/Cantata, but this
+repository contains its own small engine and no code from Khoros, Khoral Research or any other
+vendor. Khoros and Cantata are names associated with their original owners.

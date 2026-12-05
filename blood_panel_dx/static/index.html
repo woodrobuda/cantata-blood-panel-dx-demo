@@ -1,0 +1,28 @@
+<!doctype html>
+<!-- Copyright 2026 Roy Woods. Apache-2.0 -->
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synthetic blood-panel pattern demo - NOT MEDICAL ADVICE</title>
+<link rel="stylesheet" href="/style.css"></head>
+<body>
+<div class="banner" role="alert"><strong id="notice">NOT MEDICAL ADVICE. NOT A DIAGNOSTIC DEVICE. For educational and illustrative use only, with synthetic data. Do not use for any clinical decision. Consult a licensed clinician.</strong></div>
+<header><h1>Synthetic blood-panel pattern demo</h1>
+<p>A small glyph pipeline (ingest, normalize, flag, pattern, report) compares <em>made-up</em> lab values with illustrative reference ranges and applies a transparent rule table.
+Results read "pattern consistent with ..." and show the rule that fired and the values behind it. They are teaching examples, not conclusions.</p>
+<div class="controls">
+<label>Synthetic patient <select id="patient"></select></label>
+<label>Visit <select id="visit"></select></label>
+<span id="exports"></span>
+</div></header>
+<main>
+<section id="summary" aria-live="polite"></section>
+<h2>Candidate patterns</h2>
+<section id="patterns"></section>
+<h2>Panel</h2>
+<table id="panel"><thead><tr><th>Analyte</th><th>Value</th><th>Position in reference range</th><th>Status</th></tr></thead><tbody></tbody></table>
+<p class="legend">Shaded band = illustrative reference range; marker = this visit's value. Status is spelled out in words; colour is only a hint.</p>
+</main>
+<footer><p><strong>NOT MEDICAL ADVICE. NOT A DIAGNOSTIC DEVICE.</strong> Educational and illustrative only; synthetic data; not FDA-cleared or approved; not a medical device. Do not use for any clinical decision. Consult a licensed clinician.</p>
+<p id="nonaff"></p><p>Apache-2.0. Copyright 2026 Roy Woods.</p></footer>
+<script src="/app.js"></script>
+</body></html>

@@ -1,0 +1,13 @@
+# Glyph network: blood-panel pattern reasoning (educational; NOT MEDICAL ADVICE)
+# Copyright 2026 Roy Woods. Apache-2.0
+glyph 1 ingest
+glyph 2 normalize
+glyph 3 flag -margin 0.1
+glyph 4 pattern
+glyph 5 report -maxlen 2000
+
+connect 1.o -> 2.i
+connect 2.o -> 3.i
+connect 3.o -> 4.i
+connect 3.o -> 5.flags
+connect 4.o -> 5.matches
