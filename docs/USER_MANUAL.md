@@ -37,6 +37,18 @@ Useful options:
 | `--csv FILE` | your own **synthetic** panel file (see section 6) |
 | `--port N` | viewer port |
 
+### Rust port
+
+The same program is also available as a Rust binary. Python remains the reference implementation.
+
+```bash
+cargo build --manifest-path rust/Cargo.toml --release
+./rust/target/release/blood_panel_dx --no-server
+./rust/target/release/blood_panel_dx
+```
+
+The Rust CLI accepts the same flags as `python -m blood_panel_dx`. The viewer still serves the same `static/` HTML, CSS and JavaScript. Rule wording, report text and the educational notice are unchanged.
+
 ## 3. Reading the viewer
 
 * **Red banner (top of every page, repeated in the footer)**: the notice. It is never hidden.
@@ -89,6 +101,34 @@ Useful options:
 *Goal: comment on whether the teaching rules are reasonable for a classroom.*
 1. Read `docs/RULES.md`, which shows each rule's criteria, limitations and sources.
 2. Open an issue on the repository with suggested corrections. This project does not accept real patient data and cannot be used clinically.
+
+### 4.6 Administrator
+*Goal: decide whether the optional advisory layer may run, and keep it off unless a local model is ready.*
+1. Leave the default build as it is. The `ai` cargo feature is off, `BLOOD_PANEL_DX_AI` is unset, and nothing AI-related starts or listens.
+2. If you choose to enable it, build with `--features ai`, set `BLOOD_PANEL_DX_AI=on`, point `BLOOD_PANEL_DX_AI_BASE_URL` at a local OpenAI-compatible server, and set `BLOOD_PANEL_DX_AI_HTTP_TOKEN`. The chat page and MCP endpoint bind to loopback only.
+3. Review every draft yourself. The advisor cannot write files, change rules, or run the pipeline.
+4. To turn it off again, unset `BLOOD_PANEL_DX_AI` or set it to `off`, or rebuild without `--features ai`.
+
+## 4A. Workflows
+
+### Run a classroom demonstration
+1. Start the Python viewer or the Rust viewer.
+2. Walk through `SYNTH-IDA`, `SYNTH-ACD`, `SYNTH-HYPO` and `SYNTH-NORMAL` as in section 4.1.
+3. Export `report.md` for the selected fictional patient and read the notice at the top and bottom.
+
+### Check a synthetic CSV before a run
+1. Prepare a CSV with the header in section 6. Never use real patient data.
+2. Optionally, with AI enabled, run `blood_panel_dx ai hints path/to/synthetic.csv`. The result is hints only: missing analytes and values outside the illustrative range. Hints do not start or block a run.
+3. Run `--csv` with `--no-server` and read the report.
+
+### Review a fired rule with the advisor
+1. Enable AI only after a person has approved that choice (section 4.6).
+2. `blood_panel_dx ai trace SYNTH-IDA` returns a draft that quotes the rule text and the criteria that held.
+3. `blood_panel_dx ai summary SYNTH-IDA` returns a plain-language draft for educators that keeps the "NOT MEDICAL ADVICE" and "NOT A DIAGNOSTIC DEVICE" wording.
+4. A person decides whether to keep, edit or discard the draft.
+
+### Turn the advisor off
+Any one of these is enough: build without `--features ai`; leave `BLOOD_PANEL_DX_AI` unset or set it to `off`; or use a config file with `"enabled": false`. With AI off, the viewer and reports behave as they do without the advisor.
 
 ## 5. The rules at a glance
 

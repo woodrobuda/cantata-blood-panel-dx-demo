@@ -1,3 +1,5 @@
+# Copyright 2026 Roy Woods
+# SPDX-License-Identifier: Apache-2.0
 name: ci
 on: [push, pull_request]
 permissions:
@@ -10,9 +12,75 @@ jobs:
         python-version: ["3.11", "3.12", "3.13"]
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
       - run: pip install -e ".[test]"
       - run: python scripts/gen_rules_doc.py --check
       - run: pytest -q
+  rust:
+    runs-on: ubuntu-latest
+    env:
+      CARGO_TARGET_DIR: ${{ runner.temp }}/cargo-target
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: dtolnay/rust-toolchain@1.100.1
+        with:
+          components: clippy, rustfmt
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Python reference
+        run: pip install -e ".[test]"
+      - name: cargo fmt
+        working-directory: rust
+        run: cargo fmt --all -- --check
+      - name: cargo clippy
+        working-directory: rust
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: clippy with the AI feature
+        working-directory: rust
+        run: cargo clippy -p blood_panel_dx-cli --all-targets --features ai -- -D warnings
+      - name: cargo test
+        working-directory: rust
+        run: cargo test --workspace
+      - name: AI feature tests
+        working-directory: rust
+        run: cargo test -p blood_panel_dx-cli --features ai
+      - name: parity against Python goldens
+        working-directory: rust
+        run: cargo run -p parity --quiet
+      - name: goldens still match the Python package
+        run: python rust/scripts/gen_goldens.py --check
+      - name: Python tests still pass
+        run: python -m pytest -q
+  security:
+    runs-on: ubuntu-latest
+    env:
+      CARGO_TARGET_DIR: ${{ runner.temp }}/cargo-target
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: dtolnay/rust-toolchain@1.100.1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install audit tools
+        run: |
+          cargo install cargo-audit --locked --version 0.23.0
+          cargo install cargo-deny --locked --version 0.22.3
+          python -m pip install pip-audit
+          python -m pip install -e ".[test]"
+      - name: cargo audit
+        working-directory: rust
+        run: cargo audit
+      - name: cargo deny
+        working-directory: rust
+        run: cargo deny check
+      - name: pip-audit
+        run: pip-audit . --skip-editable --progress-spinner off

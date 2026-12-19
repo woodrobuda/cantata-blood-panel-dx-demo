@@ -89,6 +89,18 @@ python3 -m venv .venv
 .venv/bin/python -m pytest -q
 ```
 
+## Rust port
+
+Python remains the reference. The Rust workspace in `rust/` implements the same pipeline, reports and viewer.
+
+```bash
+cargo test --manifest-path rust/Cargo.toml --workspace
+cargo run --manifest-path rust/Cargo.toml -p blood_panel_dx-cli -- --no-server
+cargo run --manifest-path rust/Cargo.toml -p parity
+```
+
+The optional advisory layer is off unless you build with `--features ai` and set `BLOOD_PANEL_DX_AI=on`. See `docs/USER_MANUAL.md` and `docs/PARITY_REPORT.md`.
+
 CSV format (one row per value): `patient_id,age,sex,visit_date,analyte,value`; `sex` is `F` or `M`, age 18-110,
 ISO dates, analyte codes from `blood_panel_dx/analytes.py`. Input is validated and size-capped.
 
@@ -96,6 +108,7 @@ ISO dates, analyte codes from `blood_panel_dx/analytes.py`. Input is validated a
 
 * [User manual](docs/USER_MANUAL.md) ([.docx](docs/USER_MANUAL.docx)): roles, workflows, use cases
 * [Developer specification](docs/DEVELOPER_SPEC.md)
+* [Parity report](docs/PARITY_REPORT.md)
 * [Rules](docs/RULES.md) and [public references](docs/REFERENCES.md)
 * [Security notes](SECURITY.md)
 
