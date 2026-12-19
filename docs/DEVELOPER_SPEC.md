@@ -46,7 +46,7 @@ Python in `blood_panel_dx/` is the reference and stays in place. The Rust worksp
 
 The viewer keeps `blood_panel_dx/static/` HTML, CSS and JavaScript. `serde` loads the same rule table and fixtures. Glyph scheduling follows the Python dataflow: ingest, normalize, flag, then pattern and report, with flags also feeding report.
 
-The `source_commit` parity row runs `git diff --quiet <sha> HEAD -- blood_panel_dx tests scripts/generate_fixtures.py scripts/gen_rules_doc.py pyproject.toml`. HEAD itself is not required to equal the recorded SHA. CI checks out with `fetch-depth: 0`. No git tag is created. CI sets `CARGO_TARGET_DIR` outside the repository so the existing tree scan does not read build artifacts.
+The `source_commit` parity row runs `git diff --quiet <sha> HEAD -- blood_panel_dx tests scripts/generate_fixtures.py scripts/gen_rules_doc.py pyproject.toml`. HEAD itself is not required to equal the recorded SHA. CI checks out with `fetch-depth: 0`. No git tag is created. The Rust job deletes `rust/target` before the Python tree scan so build artifacts are not read.
 
 ### AI layer
 

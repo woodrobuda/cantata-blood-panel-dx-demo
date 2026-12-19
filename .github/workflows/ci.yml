@@ -22,8 +22,6 @@ jobs:
       - run: pytest -q
   rust:
     runs-on: ubuntu-latest
-    env:
-      CARGO_TARGET_DIR: ${{ runner.temp }}/cargo-target
     steps:
       - uses: actions/checkout@v4
         with:
@@ -57,11 +55,11 @@ jobs:
       - name: goldens still match the Python package
         run: python rust/scripts/gen_goldens.py --check
       - name: Python tests still pass
-        run: python -m pytest -q
+        run: |
+          rm -rf rust/target target
+          python -m pytest -q
   security:
     runs-on: ubuntu-latest
-    env:
-      CARGO_TARGET_DIR: ${{ runner.temp }}/cargo-target
     steps:
       - uses: actions/checkout@v4
         with:
