@@ -31,6 +31,29 @@ CSV -> panels.load_panels -> visits[] -> Pipeline.push(visit)  (one network pass
 The engine and rule table are written for this repository and use only the Python standard library. The code does not
 include or import any third-party or vendor runtime.
 
+### Rust port
+
+Python in `blood_panel_dx/` is the reference and stays in place. The Rust workspace in `rust/` is a translation of that package.
+
+| path | role |
+|---|---|
+| `rust/crates/blood_panel_dx` | library: analytes, glyph engine, rules, reports, axum viewer |
+| `rust/crates/blood_panel_dx-cli` | binary `blood_panel_dx` with the same flags as `__main__.py` |
+| `rust/crates/ai_access` | shared read-only AI layer: OpenAI-compatible backend, mock backend, MCP, loopback chat |
+| `rust/crates/blood_panel_dx-ai` | adapter: rule-trace, educator summary, input-consistency hints |
+| `rust/crates/parity` | compares Rust output to `rust/goldens/expected.json` and writes `docs/PARITY_REPORT.md` |
+| `rust/scripts/gen_goldens.py` | regenerates those goldens from Python |
+
+The viewer keeps `blood_panel_dx/static/` HTML, CSS and JavaScript. `serde` loads the same rule table and fixtures. Glyph scheduling follows the Python dataflow: ingest, normalize, flag, then pattern and report, with flags also feeding report.
+
+The `source_commit` parity row runs `git diff --quiet <sha> HEAD -- blood_panel_dx tests scripts/generate_fixtures.py scripts/gen_rules_doc.py pyproject.toml`. HEAD itself is not required to equal the recorded SHA. CI checks out with `fetch-depth: 0`. No git tag is created. The Rust job deletes `rust/target` before the Python tree scan so build artifacts are not read.
+
+### AI layer
+
+AI is advisory and read-only. A human approves every draft. There are no write or execute tools. The backend is OpenAI-compatible; a local model URL is the default. The cargo feature `ai` is off by default. With AI off, nothing AI-related starts or listens. Tests use a mock backend and do not open a network connection to a model.
+
+MCP read tools: `list_panels`, `get_panel`, `list_rules`, `fired_rules`, `get_report`, plus `rule_trace` and `consistency_hints`. Features: (1) rule-trace explanation quoting the rule text; (2) plain-language report summary for educators that keeps the notice; (3) input-consistency hints for missing or out-of-range synthetic values. Hints do not start or block a run.
+
 ## 3. Glyph network file (`.gnet`)
 
 ```
@@ -85,7 +108,7 @@ Evidence record: wording, each criterion with its value, range and met flag, sup
 * `tests/test_app.py`: CSV validation, CLI behaviour and notice placement, server hardening, deterministic fixtures, docs in sync,
   wording guards, notice in README/docs/UI, license files, no network or dangerous code, no third-party runtime imports,
   secret patterns, and absence of references to private projects.
-* CI: GitHub Actions runs the suite on Python 3.11, 3.12 and 3.13.
+* CI: GitHub Actions runs the suite on Python 3.11, 3.12 and 3.13, and also runs `cargo fmt`, `clippy -D warnings`, `cargo test`, the parity harness, golden `--check`, and a security scan (`cargo audit`, `cargo deny`, `pip-audit`).
 
 ## 8. Documentation build
 

@@ -24,7 +24,8 @@ for this repository (Security tab), or open an issue for non-sensitive problems.
 | Network file (`.gnet`) | Parsed by a strict line grammar; only registered glyph kinds; ports and wiring validated; cycles rejected; size limits; no code execution |
 | Viewer server | Binds to 127.0.0.1 only; GET only; serves a fixed set of files; strict Content-Security-Policy (`default-src 'self'`, no inline script/style); `nosniff`, `no-referrer`, `no-store`, `X-Frame-Options: DENY`; report URLs accept only exact known patient ids (never used as file paths) |
 | Browser rendering | Uses `textContent` and SVG attributes only; no HTML-string injection |
-| Supply chain | No runtime dependencies; CI uses pinned major versions of first-party GitHub actions with read-only token permissions |
+| Supply chain | Python runtime has no third-party dependencies. The optional Rust port uses crates recorded in `rust/Cargo.lock`. CI uses pinned major versions of first-party GitHub actions with read-only token permissions, plus `cargo audit`, `cargo deny` and `pip-audit`. |
+| Optional AI layer | Off by default. With AI off, nothing AI-related starts or listens. When enabled, the chat and MCP server bind to loopback, require a bearer value, and expose read-only tools. A human approves every draft. |
 
 ## Not covered
 
